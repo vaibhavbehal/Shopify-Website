@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in customer  Order Cancel  page </h2> 
+						
+	<table>
+		<tr th:each="c:${adminImages}">
+		
+			<td>
+		<img th:src="@{'/uploads/' + ${c.image}}" width="150" height="150" />		
+				 </td>
+			</tr>
+		</table>		
+		
+		<h4>Are you Sure You Want To Cancel This Order </h4> 
+		<form th:action="@{/finalcancellingprocess}" method="post" >
+		<button> Conform Cancel Order </button> 		
+		<input type="hidden" name="finalcancelorder" th:value="${adminImages.aId}"/>  
+		</form> 	
+	
+</body>    
+</html>   

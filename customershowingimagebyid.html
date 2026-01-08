@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in customer  first page </h2> 
+	<!--<form th:action="{/nowaddingin db}" method="post" th:object="${custome}">-->
+	<table>
+		<tr>
+			<th>Images is </th>
+			</tr>
+			
+			<tr th:each="a : ${adminimages}">
+				<td>
+					<img th:src="@{'/uploads/' + ${a.image}}" width="150" height="150"/>
+					
+					
+					<button type="submit">
+					<a th:href="@{'/'+${a.aId}+ '/storecontactimage' }">Conform	Buy </a> </button> 
+
+
+					</td>
+					</tr>
+					</table> 
+				<!--	</form>-->
+				<!--<h2>jj</h2>-->
+</body>       
+</html>   
+ 

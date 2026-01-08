@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+	function clicking(){
+		let stocks = document.getElementsByClassName("stock-value");
+
+		    // All message spans
+		    let messages = document.getElementsByClassName("stock-message");
+
+		    for (let i = 0; i < stocks.length; i++) {
+		        let stockValue = parseInt(stocks[i].value);
+
+		        if (stockValue === 0) {
+		            messages[i].innerHTML = "<p style='color:red'>Out of stock</p>";
+		        }
+		    }
+				}
+		document.addEventListener("DOMContentLoaded",clicking);		
+</script>
+</head>
+<body>
+	<p id="two" ></p>   
+	<h2> Welcome in Admin  images list page </h2> 
+
+	
+	<input onkeyup="search()" id="search-input" type="text" class="form-control" placeholder="Search your contacts" style="width:150px" />
+						
+						<div class="search-result">
+						
+						<!--  result goes here -->
+					
+						
+						</div>
+	<table>
+		<tr>
+			<th>Images is </th>
+			</tr>
+			
+			<tr th:each="a : ${showlist.getContent()}"> 
+			
+				
+				
+				<td>
+					<form  th:action="@{/newadminimageadd}"  method="post"  enctype="multipart/form-data">
+															
+					<img th:src="@{'/uploads/' + ${a.image}}"  width="150" height="150"/>
+					
+				
+					<span class="stock-message"></span>
+					<input type="hidden" class="stock-value" th:value="${a.stock}" >
+					
+
+						<label for="image"> Enter image to choose </label>
+							<input type="file"  name="profileImages" required />
+							
+							<button type="submit">click</button> 
+							
+							<input type="hidden" name="findimage" th:value="${a.aId}" /> 
+					<span th:text="${a.name}" > </span> 			
+								
+								
+						</form>		
+						
+			
+						
+<a th:href="@{'/showingnewimages/' + ${a.aId} }"> see all new images  </a> 
+<button> <a th:href="@{'/updatestock/' + ${a.aId}}">  Update </a></button> 
+					</td>
+			
+					</tr>
+					       
+					</table> 
+					
+					<nav aria-label="Page navigation example">
+					    <ul class="pagination">
+
+					        <!-- Previous -->
+					        <li th:unless="${showlist.first}" class="page-item"
+					            th:classappend="${showlist.first} ? 'disabled'">
+					            <a class="page-link"
+					               
+								   th:href="@{|/showalimages?size=${pagesize}&page=${showlist.number-1}|}">
+					                Previous
+					            </a>
+					        </li>    
+                                                                                                     
+					        <!-- Page numbers -->
+					        <li   class="page-item"
+					            th:each="i : ${#numbers.sequence(0, showlist.totalPages-1)}"
+					            th:classappend="${i} == ${showlist.number} ? 'active'">
+					            <a class="page-link"
+					               th:href="@{|/showalimages?size=${pagesize}&page=${i}|}"
+					               th:text="${i + 1}">
+					            </a>
+					        </li>
+
+					        <!-- Next -->
+					        <li th:unless="${showlist.last}" class="page-item"
+					            th:classappend="${showlist.last} ? 'disabled'">
+					            <a class="page-link"
+					                th:href="@{|/showalimages?size=${pagesize}&page=${showlist.number+1}|}">
+					                Next
+					            </a>
+					        </li>
+
+					    </ul>
+					</nav>					
+					
+<script>
+	function search(){
+		let query=$("#search-input").val();
+			if(query==""){
+				$(".search-result").hide();
+			}
+			else{
+				
+				let url=`http://localhost:8080/search/${query}`;
+						fetch(url)
+						.then((response)=>{
+							return response.json();
+						})
+						.then((data)=>{
+							let text = `<div class='list-group'>`;
+
+							        data.forEach((adminImages) => {
+										text += `<a href='/showingnewimages/${adminImages.aId}' 
+										                           class='list-group-item list-group-item-action'> 
+										                           ${adminImages.name}
+										                         </a>`;
+							        });
+
+							        text += `</div>`;  
+
+							        $(".search-result").html(text);
+							        $(".search-result").show();
+						}); 
+				}
+	}
+	</script>					
+</body>    
+</html>   

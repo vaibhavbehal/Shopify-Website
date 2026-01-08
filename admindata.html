@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in Admin <span th:text="${nameis}"> </span>  page </h2> 
+
+<a th:href="@{addimage}"> Images Section </a> 
+	
+<a th:href="@{showalimages}"> Images list </a> 								
+							
+<br> </br>
+<a th:href="@{viewCustomerOrders}"> viewCustomerOrders </a> 		
+</body>  
+</html>   

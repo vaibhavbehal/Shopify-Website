@@ -1,0 +1,97 @@
+<!--
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in Admin  images list page </h2> 
+	<h3>Main Image</h3>
+	<img th:src="@{'/uploads/' + ${newAdminImages[0].adminImage.image}}" 
+	     width="200" height="200"/>
+
+		
+				<th>Images is </th>
+			
+				<div style="display: flex; gap: 15px;">
+				<div th:each="a : ${newAdminImages}">
+										
+				
+						<img th:src="@{'/uploads/' + ${a.image}}" width="150" height="150"/>
+		 
+						  </div>
+						</div>
+						<td th:text="${b.adminImage.price}"> </td>
+								<td th:text="${b.stock}"> </td>
+	<table>
+	<tr>
+		<th>Price</th>
+		<th>Stock</th>
+	</tr>		
+	
+	<tr th:each="b:${adminImages}">
+		<td th:text="${b.price}"> </td>
+		<td th:text="${b.stock}"> </td>
+			</tr>		
+	</table>			
+									
+							
+	
+</body>    
+</html>   -->
+
+
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in Admin  images list page </h2> 
+	<h3>Main Image</h3>
+	
+	<img th:src="@{'/uploads/' + ${newAdminImages[0].adminImage.image}}" 
+	     width="200" height="200"/>
+
+<video width="480" height="270" controls="autoplay"
+			       th:src="@{'/videouploads/' + ${adminImages.video}}">
+			    Your browser does not support the video tag.
+			</video>
+			<br> </br>
+	<table>
+		<tr th:each="a:${newAdminImages}">
+		<img th:src= "@{'/uploads/' + ${a.image}}" width="150" height="150"/>	
+		
+		
+
+
+		
+			</tr>
+		</table>	
+		<table>
+			<tr>
+				<th>Price</th>
+				<th>Stock</th>
+				<th>Tax</th>
+				<th>Brand Name</th>
+			</tr>		
+			
+			
+			<tr th:each="b:${adminImages}">
+				<td th:text="${b.price}"> </td>
+				<td th:text="${b.stock}"> </td>
+				<td th:text="${b.tax}"> </td>
+				<td th:text="${b.brand}"> </td>
+					</tr>		
+			</table>	
+							
+					
+							
+	
+</body>    
+</html>   
+

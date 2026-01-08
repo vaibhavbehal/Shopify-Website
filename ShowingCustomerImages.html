@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+<script>
+	function doing(){
+	let a=document.getElementById("stockings");
+	let b=parseInt(a.value);
+	let paras=document.getElementById("heading");
+	if(b<=0){
+		paras.innerHTML=` <p style="color:red">out of stock </p>`;
+	}
+	}
+	document.addEventListener("DOMContentLoaded",doing);
+	</script>
+</head>
+<body>
+	<h2 id="heading"> </h2>	
+	<h2> Welcome in customer  images list page </h2> 
+
+	<form th:action="@{/addtocart}" method="post" >
+		
+	<input type="hidden" name="cart" th:value="${adminImagess.aId}"	/>
+
+<button> Add to Cart </a> </button> 
+
+</form> 
+
+		<h3>Main Image</h3>
+		<!--<img th:src="@{'/uploads/' + ${newAdminImages[0].adminImage.image}}" 
+		     width="200" height="200"/>-->
+
+			
+					<th>Images is </th>
+				
+					<div style="display: flex; gap: 15px;">
+					<div th:each="a : ${newAdminImages}">
+						<img th:src="@{'/uploads/' + ${a.adminImage.image}}" 
+								     width="200" height="200"/>	
+									 <br> <br/>			
+					
+							<img th:src="@{'/uploads/' + ${a.image}}" width="150" height="150"/>
+			 
+							  </div>
+							</div>
+										  
+							<table>
+							<tr>
+								<th>Price</th>
+								<th>Quantity</th>
+							</tr>		
+
+							<tr th:each="b:${adminImagess}">
+								<input type="hidden" id="stockings"  th:value="${b.stock}" doing />
+								<input type="hidden" id="hidden" th:value="${b.price}" />
+								<input type="hidden" id="stocking"   th:value="${b.stock}" />
+								<!--<input type="hidden" id="taxcalculate"   th:value="${b.tax}" />-->
+								<input  type="hidden" id="justgiding"  th:value="${b.aId}" />
+								
+								<!--calculating tax from here.-->
+								<input type="hidden" id="taxing"   th:value="${b.tax}" />
+								<input type="hidden" id="pricing"   th:value="${b.price}" />
+								<input type="hidden" id="finalstep"   th:value="${b.tax}" />
+								
+								<td id="four" th:text="${b.price}"> </td>
+								<td > 
+									<button id="one" onclick="change(-1)"> -</button>
+									<span id="two">1</span>
+									<button id="three" onclick="change(+1)">+</button> 
+								</td>
+									</tr>	
+									
+							</table>
+							
+							<button onclick="buying()"> Buy Product</button> 
+							
+							
+		<p id="para"> </p>					
+										
+	<script>
+		function change(value){
+			let a=document.getElementById("one");
+			let b=document.getElementById("two");
+			let c=document.getElementById("three");
+			let d=document.getElementById("four");
+			let fixvalue=document.getElementById("hidden");
+		
+			let e= parseInt(b.textContent)+value;
+			if(e>0){
+				b.textContent=e;
+			}
+			
+			
+			let f=parseInt(fixvalue.value)*parseInt(b.textContent);
+			d.textContent=f;
+		}
+		
+		function buying(){
+			let aId=document.getElementById("justgiding").value;
+			let price=document.getElementById("four").textContent;
+			let stockings=document.getElementById("stocking");
+			let calculate=parseInt(stockings.value);
+			let paras=document.getElementById("para");
+			let quantity=document.getElementById("two").textContent; 
+			
+			let taxcalculate=document.getElementById("taxing").value; 
+			let pricingcalclate=document.getElementById("four").textContent; 
+			let finalsteping=document.getElementById("finalstep");
+			 
+			let taxcalculateparse=parseInt(taxcalculate);
+			let pricingcalclateparse=parseInt(pricingcalclate);
+			let doing=pricingcalclateparse + (pricingcalclateparse *(taxcalculateparse /100) );
+			finalsteping.textContent=doing;
+			console.log(doing);
+			
+			
+	
+			let decreases=calculate-1;
+			
+			
+			
+			if(decreases<0){
+				
+			}else{
+				stockings.value=decreases;
+			}
+			fetch(`/updatestock/${aId}?decreases=${decreases}`,{
+				method:"POST"
+			})
+			.then(res=>res.text())
+			.then(msg=>{
+				if(msg=="success"){
+				
+				<!--window.location.href = `/buyImage/${aId}?price=${price}`;-->
+				window.location.href = `/buyImage?imageId=${aId}&price=${price}&quantity=${quantity}&doing=${doing} `;  
+				}  
+				else{
+					paras.innerHTML=` <p style="color:red">${msg} </p>`; 
+				}
+			})
+			
+		} 
+		
+		</script>
+						
+					
+</body>    
+</html>   

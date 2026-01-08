@@ -1,0 +1,179 @@
+
+
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Customer Page</title>
+<style>
+.search-result {
+    position: absolute;
+    background: #fff;
+    width: 220px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: none;
+}
+
+.search-result a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.search-result a:hover {
+    background-color: #f2f2f2;
+    color: #000;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+</head>
+
+<body>
+<a th:href="@{'/logoutpage'}">	<button>Logout </button> </a> 
+
+    <a th:href="@{/customerorderhistory}" >Order History Page </a> 
+	<br> </br>
+		
+	
+
+		<a th:href="@{/showingcustomercart}"><i class="fa-sharp fa-solid fa-cart-arrow-down fa-2x"></i> </a>
+		
+		<!--add search product bar-->
+		<input onkeyup="search()" id="search-input" type="text" class="form-control" placeholder="Search your contacts" style="width:150px" />
+								
+								<div class="search-result">
+								
+								<!--  result goes here -->
+							
+								
+								</div>
+				
+    <h2>Welcome in customer first page</h2>
+
+  
+	<table>
+	    <tr>
+	        <th>Images</th>
+	    </tr>
+
+	    <tr>
+	        <td style="display: flex; gap: 20px; flex-wrap: wrap; justify-content:center;" >
+	            <div th:each="a : ${showlists.getContent()}">
+	                <img th:src="@{'/uploads/' + ${a.image}}" width="240" height="240" />
+	                <br/>
+					<input type ="hidden" id="brands" th:value="${a.brand}" />
+	                <a th:href="@{'/showingnewimagesss/' + ${a.aId}}">
+	                    <button type="button">Buy</button>
+	                </a>
+	            </div>
+	        </td>
+	    </tr>
+	</table>
+
+
+
+
+	
+	
+
+<!--<script> 
+	
+	function search(){
+		let query=$("#search-input").val();
+					if(query==""){
+						$(".search-result").hide();
+					}
+		else{
+			let url=`http://localhost:8080/findallproducts/${query}`;
+	
+
+			fetch(url)
+			.then((response)=>{
+			  return response.json();
+			})
+			.then((data)=>{
+				let text = `<div class='list-group'>`;
+				data.forEach((content)=>{
+					text+=`<a href='/showingallproducts/${content.brand}/${content.name}'
+					class='list-group-item list-group-item-action'>  ${content.brand} </a>`;
+					
+				});
+				text+=`</div>`;
+				$(".search-result").html(text);
+			    $(".search-result").show();	
+					
+			});
+		}			
+	}
+</script> -->
+
+<script>
+function search() {
+    let query = $("#search-input").val().trim();
+
+    if (query === "") {
+        $(".search-result").hide();
+        return;
+    }
+
+    let url = `http://localhost:8080/findallproducts/${query}`;
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+
+            let text = "";
+
+            // ✅ Normalize + remove duplicates
+            let uniqueBrands = [
+                ...new Set(
+                    data.map(item => item.brand.trim().toLowerCase())
+                )
+            ];
+        
+            console.log(uniqueBrands); // will show ONLY unique
+		
+								
+            uniqueBrands.forEach(brand => {
+				let matchedItem = data.find(
+				        item => item.brand.trim().toLowerCase() === brand
+				    );
+
+				    text += `
+				        <a href="/showingallproducts/${matchedItem.brand}/${matchedItem.name}">
+				            ${matchedItem.brand}
+				        </a>
+				    `;
+            });
+		
+
+            $(".search-result").html(text).show();
+        })
+        .catch(err => {
+            console.error(err);
+            $(".search-result").hide();
+        });
+}
+</script>
+
+
+
+
+   
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2>customer order search product is here</h2>
+	<table>
+		<tr>
+		   <td style="display: flex; gap: 20px; flex-wrap: wrap; justify-content:center;" >
+			<div th:each="admin:${adminImage}">
+			<!--<img th:src="@{'/uploads/' + ${admin.image}}" 	  width="150" height="150"/>-->
+			<img
+				 th:src="@{'/uploads/' + ${admin.image}}"
+				  class="img-thumbnail"
+				  alt="Hollywood Sign on The Hill"
+				  width="200" height="150"
+				/>
+			<br>
+			<a th:href="@{'/showingnewimagesss/' + ${admin.aId}}">
+			                    <button type="button">Buy</button>
+			                </a>
+			</div>
+	</td>
+		</tr> 			
+	</table> 
+	
+</body>    
+</html>   
+

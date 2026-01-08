@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in customer  signin  page </h2> 
+	
+	<form th:action="@{/customersigninpagestore}" method="post" th:object="${customer}">
+		
+	<label for="name"> Name </label>
+	<input th:field="*{name}" />
+	
+		
+	<label for="name"> Email </label>
+	<input th:field="*{email}" />
+	
+		
+	<label for="name"> Password </label>
+	<input th:field="*{password}" />
+		
+	<button type="submit"> Submit </button> 
+		
+		</form>							
+							
+	
+</body>    
+</html>   

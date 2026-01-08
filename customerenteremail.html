@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in customer  forget password  page </h2> 
+	
+	<form th:action="@{/otpsend}" method="post"> 
+		
+	<label for="name">Enter Email </label>
+	<input type="text" id="names" name="name" /> 
+	
+	<button>
+		Submit
+		</button>  
+		</form>                  
+</body>    
+</html>   

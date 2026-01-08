@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in customer  first page </h2> 
+		
+		<table border="1">
+		  <tr>
+		    <th>customerorderid ID</th>
+		    <th>Customer Name</th>
+		    <th>Customer Email</th>
+			<th>Purchased Image</th>
+			<th>Order status</th>
+			<th>Cancel order</th>
+		  </tr>
+		  
+		  
+		  
+		  <tr th:each="order : ${orders}"
+			th:if="${order.email} == ${checkemail}"  >
+			
+		    <td th:text="${order.customerorderid}"></td>
+
+			
+			<td th:text="${order.name}"></td>
+			    <td th:text="${order.email}"></td>
+			<td>
+			                <img th:src="@{'/uploads/' + ${order.adminImage.image}}" width="150" height="150" />
+			            </td>
+<td th:text="${order.status}"> </td> 
+<td>
+<a th:href="@{'/cancelorder/' + ${order.adminImage.aId}}">	<button>Cancel Order </button></a>
+	<input type="hidden" name="cancelorder" th:value="${order.adminImage.aId}" /> 
+	<th:text="${order.adminImage.aId}" > 
+
+	</td>
+		  </tr>
+		</table>		
+					
+					
+</body>    
+</html>   

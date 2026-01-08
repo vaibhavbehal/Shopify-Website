@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>this is home page</title>
+</head>
+<body>
+	
+	<h2> Welcome in Admin  signin page </h2> 
+
+			
+	
+<form  th:action="@{/adminsignindetailsstore }"  method="post" th:object="${admin}">
+	
+
+	
+	<label for="email"> Enter email </label>
+		<input th:field="*{email}" />
+		
+		<label for="password"> Enter password </label>
+			<input th:field="*{password}" /> 
+			
+			<button type="submit">click</button> 
+			
+	</form>									
+							
+	
+</body>  
+</html>   

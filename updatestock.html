@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Update Image</title>
+</head>
+<body>
+
+<h2>Update stock price</h2>
+
+<form th:action="@{/submiting}" method="post" th:object="${adminImage}" enctype="multipart/form-data">
+
+    <input type="hidden" th:field="*{aId}" />
+
+    <!-- PRESERVE OLD IMAGE -->
+    <input type="hidden" th:field="*{image}" />
+
+    <label>Enter stocks of image</label>
+    <input th:field="*{stock}" />
+
+    <label>Enter price of image</label>
+    <input th:field="*{price}" />
+       
+    <label>Enter name of image</label>
+    <input th:field="*{name}" />
+	
+	<label>Enter brand name of image</label>
+	    <input th:field="*{brand}" />
+
+    <label>Choose new image (optional)</label>
+    <input type="file" name="profileImage" />
+            
+    <button>Update</button>
+</form>
+  
+</body>
+</html>
+
+
+
